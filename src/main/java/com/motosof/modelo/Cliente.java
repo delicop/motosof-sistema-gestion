@@ -1,6 +1,5 @@
 package com.motosof.modelo;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,11 +7,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 /**
- * Entidad que representa a un cliente del taller Motosof.
- * Cada atributo corresponde a una columna de la tabla "clientes".
+ * Clase que representa la tabla clientes de la base de datos.
  *
  * @author Christian Peña - Aprendiz SENA
- * @version 1.0
  */
 @Entity
 @Table(name = "clientes")
@@ -21,41 +18,13 @@ public class Cliente {
     // Llave primaria autoincremental
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_cliente")
     private Integer idCliente;
 
-    @Column(name = "documento", nullable = false, unique = true, length = 20)
     private String documento;
-
-    @Column(name = "nombre", nullable = false, length = 60)
     private String nombre;
-
-    @Column(name = "apellido", nullable = false, length = 60)
     private String apellido;
-
-    @Column(name = "telefono", nullable = false, length = 20)
     private String telefono;
-
-    @Column(name = "correo", length = 100)
     private String correo;
-
-    @Column(name = "direccion", length = 150)
-    private String direccion;
-
-    // Constructor vacío requerido por JPA
-    public Cliente() {
-    }
-
-    // Constructor con los datos del cliente (sin id, lo genera la base de datos)
-    public Cliente(String documento, String nombre, String apellido,
-                   String telefono, String correo, String direccion) {
-        this.documento = documento;
-        this.nombre = nombre;
-        this.apellido = apellido;
-        this.telefono = telefono;
-        this.correo = correo;
-        this.direccion = direccion;
-    }
 
     // Getters y Setters
 
@@ -105,13 +74,5 @@ public class Cliente {
 
     public void setCorreo(String correo) {
         this.correo = correo;
-    }
-
-    public String getDireccion() {
-        return direccion;
-    }
-
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
     }
 }
