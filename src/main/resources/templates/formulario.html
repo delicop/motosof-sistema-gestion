@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Vista: formulario para registrar o editar un cliente -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motosof - Cliente</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <div class="tarjeta angosta">
+        <div class="encabezado">
+            <h1>🏍️ MOTOSOF</h1>
+            <p>Taller de motocicletas</p>
+        </div>
+
+        <div class="contenido">
+            <!-- El título cambia si es un cliente nuevo o uno que se está editando -->
+            <h2 th:text="${cliente.idCliente == null} ? 'Registrar cliente' : 'Editar cliente'"></h2>
+
+            <div class="error" th:if="${error}" th:text="${error}"></div>
+
+            <form th:action="@{/clientes/guardar}" th:object="${cliente}" method="post">
+                <!-- Campo oculto con el id (vacío si es un cliente nuevo) -->
+                <input type="hidden" th:field="*{idCliente}">
+
+                <label for="documento">Documento:</label>
+                <input type="text" th:field="*{documento}" maxlength="20" placeholder="Ej: 1020304050" required>
+
+                <label for="nombre">Nombre:</label>
+                <input type="text" th:field="*{nombre}" maxlength="60" placeholder="Ej: Carlos" required>
+
+                <label for="apellido">Apellido:</label>
+                <input type="text" th:field="*{apellido}" maxlength="60" placeholder="Ej: Gómez" required>
+
+                <label for="telefono">Teléfono:</label>
+                <input type="text" th:field="*{telefono}" maxlength="20" placeholder="Ej: 3001234567" required>
+
+                <label for="correo">Correo:</label>
+                <input type="email" th:field="*{correo}" maxlength="100" placeholder="Ej: carlos@correo.com">
+
+                <label for="direccion">Dirección:</label>
+                <input type="text" th:field="*{direccion}" maxlength="150" placeholder="Ej: Calle 10 # 20-30">
+
+                <div class="botones">
+                    <a class="boton boton-gris" th:href="@{/clientes}">Cancelar</a>
+                    <button type="submit" class="boton">Guardar</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="pie">Proyecto formativo SENA - Motosof</div>
+    </div>
+</body>
+</html>
