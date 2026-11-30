@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: motosof-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: motosof
+      POSTGRES_USER: motosof
+      POSTGRES_PASSWORD: motosof_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - motosof_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U motosof -d motosof"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  motosof_pgdata:

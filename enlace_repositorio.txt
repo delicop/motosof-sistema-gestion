@@ -1,0 +1,6 @@
+Proyecto formativo SENA ADSO: Motosof — Sistema de gestión para taller de motocicletas
+Evidencia: GA7-220501096-AA4-EV03 (Componente front-end del proyecto formativo y proyectos de clase)
+Integrantes: Christian Peña Murillo, Cristia Charrubi Carabali y Deisy Rocio Rodrigues
+
+Enlace del repositorio en GitHub:
+https://github.com/delicop/motosof-sistema-gestion
